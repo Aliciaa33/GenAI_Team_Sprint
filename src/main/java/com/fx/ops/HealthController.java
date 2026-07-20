@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
 
 /** Liveness check. GET /health -> {"status":"UP"} once the app is running. */
+//my change
 @RestController
 public class HealthController {
 
