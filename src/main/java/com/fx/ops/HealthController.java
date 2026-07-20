@@ -1,12 +1,11 @@
 package com.fx.ops;
 
+import java.util.Map;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Map;
-
 /** Liveness check. GET /health -> {"status":"UP"} once the app is running. */
-//my change
 @RestController
 public class HealthController {
 
@@ -15,3 +14,4 @@ public class HealthController {
         return Map.of("status", "UP");
     }
 }
+//mychange
