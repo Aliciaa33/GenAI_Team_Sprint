@@ -1,0 +1,7 @@
+com/fx/sample/Currency.class
+com/fx/ops/HealthController.class
+com/fx/ops/DbHealthController.class
+com/fx/sample/CurrencyController.class
+com/fx/FxApplication.class
+com/fx/web/ApiExceptionHandler.class
+com/fx/sample/CurrencyRepository.class
