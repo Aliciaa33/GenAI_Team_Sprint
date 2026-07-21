@@ -1,9 +1,12 @@
 package com.fx.web;
 
+import com.fx.convert.UnknownCurrencyPairException;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.util.Map;
 
@@ -27,5 +30,23 @@ public class ApiExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Map<String, String> badRequest(IllegalArgumentException ex) {
         return Map.of("error", ex.getMessage() == null ? "bad request" : ex.getMessage());
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> missingParameter(MissingServletRequestParameterException ex) {
+        return Map.of("error", "parameter '" + ex.getParameterName() + "' is required");
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> invalidParameterType(MethodArgumentTypeMismatchException ex) {
+        return Map.of("error", "parameter '" + ex.getName() + "' must be a valid number");
+    }
+
+    @ExceptionHandler(UnknownCurrencyPairException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> unknownPair(UnknownCurrencyPairException ex) {
+        return Map.of("error", ex.getMessage());
     }
 }

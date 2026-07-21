@@ -45,4 +45,13 @@ class ConversionServiceTest {
         assertThatThrownBy(() -> service.convert("EUR", "USD", new BigDecimal("-1")))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void reportsAnUnknownPairSeparatelyFromBadInput() {
+        when(rates.findLatest()).thenReturn(List.of());
+
+        assertThatThrownBy(() -> service.convert("EUR", "XXX", new BigDecimal("100")))
+                .isInstanceOf(UnknownCurrencyPairException.class)
+                .hasMessage("rate not found for EUR/XXX");
+    }
 }

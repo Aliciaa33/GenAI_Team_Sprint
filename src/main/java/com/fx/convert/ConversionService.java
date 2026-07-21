@@ -25,7 +25,7 @@ public class ConversionService {
         Rate rate = rates.findLatest().stream()
                 .filter(candidate -> candidate.base().equals(base) && candidate.quote().equals(quote))
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("rate not found for " + base + "/" + quote));
+                .orElseThrow(() -> new UnknownCurrencyPairException(base, quote));
         BigDecimal fee = fees.calculate(amount);
         BigDecimal converted = amount.multiply(rate.rate()).setScale(2, RoundingMode.HALF_UP);
         BigDecimal total = amount.add(fee).setScale(2, RoundingMode.HALF_UP);
