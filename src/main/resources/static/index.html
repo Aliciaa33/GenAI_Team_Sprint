@@ -3,46 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FX App — Welcome</title>
+  <title>FX App — Rates</title>
   <link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
   <header class="topbar">
     <span class="brand"><span class="fx">FX</span> App</span>
     <nav class="menu">
-      <a href="/" class="active">Welcome</a>
+      <a href="/" class="active">Rates</a>
       <a href="/currencies.html">Currencies</a>
-      <a href="#" class="todo">Rates</a>
-      <a href="#" class="todo">Convert</a>
+      <a href="/" class="active">Latest rates</a>
+      <a href="/convert">Convert</a>
       <a href="#" class="todo">History</a>
     </nav>
   </header>
 
   <main>
-    <h1>Welcome to your FX App</h1>
+    <h1>Latest FX rates</h1>
     <p class="lede">
-      This is a <strong>running full-stack skeleton</strong> — a MySQL database (already
-      seeded), a Spring Boot backend, and this web front end, all started with one command.
-      Your team's job this afternoon is to grow it into a working currency-exchange app by
-      shipping features, one branch and one pull request at a time.
+      The home page now shows the most recent seeded rate for every tradeable pair.
+      Data comes from <span class="mono">GET /api/rates</span>, with exactly one row per pair
+      using the latest <span class="mono">rateDate</span> in <span class="mono">fx_rate</span>.
     </p>
 
-    <div class="cards">
-      <div class="card">
-        <h3>✅ Already works</h3>
-        <p>The <strong>Currencies</strong> page is a complete sample feature: database →
-          REST API → this UI. It's your pattern to copy.</p>
-      </div>
-      <div class="card">
-        <h3>🧭 Your backlog</h3>
-        <p>The greyed-out menu items — Rates, Convert, History — are features you build.
-          See <span class="mono">requirements.md</span>.</p>
-      </div>
-      <div class="card">
-        <h3>🤖 The rule</h3>
-        <p>Use AI to go fast; a feature is <em>done</em> only when it <em>works</em> and is
-          <strong>merged to main</strong>.</p>
-      </div>
+    <div class="panel">
+      <h2>Look up a pair</h2>
+      <form id="lookup-form" autocomplete="off">
+        <label for="pair-select" class="status">Choose one latest pair</label>
+        <div class="lookup-row">
+          <select id="pair-select" name="pair"></select>
+          <button type="submit">Look up</button>
+        </div>
+      </form>
+      <p id="lookup-status" class="status">Loading pair choices…</p>
+      <div id="lookup-result" class="panel lookup-result" hidden></div>
+    </div>
+
+    <div class="panel">
+      <table>
+        <thead>
+          <tr><th>Base</th><th>Quote</th><th>Rate</th><th>Rate date</th></tr>
+        </thead>
+        <tbody id="rows">
+          <tr><td colspan="4" class="status">Loading…</td></tr>
+        </tbody>
+      </table>
+      <p id="status" class="status"></p>
     </div>
 
     <div class="panel">
@@ -58,10 +64,11 @@
     </div>
 
     <p class="footer-note">
-      Start with the <a class="link" href="/currencies.html">Currencies</a> page, read how it's
-      built in <span class="mono">com.fx.sample</span>, then copy that slice for your first
-      real feature. Full guidance: <span class="mono">README.md</span>.
+      The <a class="link" href="/currencies.html">Currencies</a> page is still the full sample slice
+      if you want to compare this read-only feature against the read+write pattern.
     </p>
   </main>
+
+  <script src="/js/index.js"></script>
 </body>
 </html>

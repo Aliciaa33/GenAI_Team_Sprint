@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FX App — Convert</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand"><span class="fx">FX</span> App</span>
+    <nav class="menu">
+      <a href="/">Rates</a>
+      <a href="/currencies.html">Currencies</a>
+      <a href="/convert" class="active">Convert</a>
+      <a href="#" class="todo">History</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Conversion calculator</h1>
+    <p class="lede">
+      Pick a latest pair, enter an amount, and see the converted value, fee, and total charge.
+      Fees use the retail tiers from the sprint brief.
+    </p>
+
+    <div class="panel">
+      <form id="convert-form" autocomplete="off">
+        <div class="lookup-row">
+          <div class="field-block">
+            <label for="convert-pair" class="status">Currency pair</label>
+            <select id="convert-pair" name="pair"></select>
+          </div>
+          <div class="field-block">
+            <label for="convert-amount" class="status">Amount</label>
+            <input id="convert-amount" name="amount" type="number" min="0.01" step="0.01" value="100">
+          </div>
+          <button type="submit">Convert</button>
+        </div>
+      </form>
+      <p id="convert-status" class="status">Loading pairs…</p>
+      <div id="convert-result" class="panel lookup-result" hidden></div>
+    </div>
+  </main>
+
+  <script src="/js/convert.js"></script>
+</body>
+</html>

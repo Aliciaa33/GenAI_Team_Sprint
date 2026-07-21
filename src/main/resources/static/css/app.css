@@ -68,6 +68,56 @@ h2 { font-size: 1.15rem; margin: 1.8rem 0 .6rem; }
   margin-top: 1.2rem;
 }
 
+.lookup-row {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: .4rem;
+}
+
+select,
+input,
+button {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--ink);
+  padding: .65rem .8rem;
+  font: inherit;
+}
+
+select {
+  min-width: 14rem;
+}
+
+input {
+  min-width: 10rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent-2);
+}
+
+.lookup-result {
+  margin-top: .8rem;
+  padding: 1rem 1.1rem;
+}
+
+.lookup-result h3 {
+  margin: 0 0 .45rem;
+}
+
+.field-block {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1rem; margin-top: 1.2rem; }
 .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; }
 .card h3 { margin: .1rem 0 .35rem; font-size: 1rem; }
