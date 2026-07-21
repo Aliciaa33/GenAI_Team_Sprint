@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FX App — History</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand"><span class="fx">FX</span> App</span>
+    <nav class="menu">
+      <a href="/">Rates</a>
+      <a href="/currencies.html">Currencies</a>
+      <a href="/convert">Convert</a>
+      <a href="/history" class="active">History</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Transfer history</h1>
+    <p class="lede">
+      Each conversion records a completed transfer row. This page lists the newest rows first.
+    </p>
+
+    <div class="panel">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>From</th><th>To</th><th>Amount</th><th>Currency</th><th>Executed</th><th>Status</th></tr>
+        </thead>
+        <tbody id="history-rows">
+          <tr><td colspan="7" class="status">Loading…</td></tr>
+        </tbody>
+      </table>
+      <p id="history-status" class="status"></p>
+    </div>
+  </main>
+
+  <script src="/js/history.js"></script>
+</body>
+</html>
