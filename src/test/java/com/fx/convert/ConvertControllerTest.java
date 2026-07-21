@@ -58,4 +58,25 @@ class ConvertControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error").value("amount must be greater than 0"));
     }
+
+        @Test
+        void rejectsMissingAmountParameterWithJsonError() throws Exception {
+                mvc.perform(get("/api/convert")
+                                                .param("base", "EUR")
+                                                .param("quote", "USD"))
+                                .andExpect(status().isBadRequest())
+                                .andExpect(jsonPath("$.error").value("missing required parameter: amount"))
+                                .andExpect(jsonPath("$.trace").doesNotExist());
+        }
+
+        @Test
+        void rejectsNonNumericAmountWithJsonError() throws Exception {
+                mvc.perform(get("/api/convert")
+                                                .param("base", "EUR")
+                                                .param("quote", "USD")
+                                                .param("amount", "abc"))
+                                .andExpect(status().isBadRequest())
+                                .andExpect(jsonPath("$.error").value("amount must be numeric"))
+                                .andExpect(jsonPath("$.trace").doesNotExist());
+        }
 }

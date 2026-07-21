@@ -64,4 +64,14 @@ class TransferControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error").value("base, quote and amount > 0 are required"));
     }
+
+    @Test
+    void rejectsMalformedJsonWithJsonError() throws Exception {
+        mvc.perform(post("/api/transfers")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"base\":\"EUR\","))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("request body is invalid"))
+                .andExpect(jsonPath("$.trace").doesNotExist());
+    }
 }

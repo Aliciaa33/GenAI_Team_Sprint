@@ -67,6 +67,7 @@ class RateControllerTest {
 
         mvc.perform(get("/api/rates/EUR/XXX"))
                 .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.error").value("Unknown rate pair: EUR/XXX"));
+                                .andExpect(jsonPath("$.error").value("Unknown rate pair: EUR/XXX"))
+                                .andExpect(jsonPath("$.trace").doesNotExist());
     }
 }
