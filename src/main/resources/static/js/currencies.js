@@ -3,27 +3,35 @@
 // Copy this file as the template for your feature pages (rates.js, convert.js, ...).
 
 // --- READ: GET /api/currencies and render the table ---
-async function loadCurrencies() {
+let allCurrencies = [];
+
+function renderCurrencies(currencies, query = '') {
   const rows = document.getElementById('rows');
   const status = document.getElementById('status');
-  try {
-    const res = await fetch('/api/currencies');
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const currencies = await res.json();
-
-    if (currencies.length === 0) {
-      rows.innerHTML = '<tr><td colspan="3" class="status">No currencies found.</td></tr>';
-      return;
-    }
-
+  if (currencies.length === 0) {
+    rows.innerHTML = `<tr><td colspan="3" class="status">No currencies match "${query}".</td></tr>`;
+  } else {
     rows.innerHTML = currencies.map(c => `
       <tr>
         <td class="mono">${c.code}</td>
         <td>${c.name}</td>
         <td class="sym">${c.symbol ?? ''}</td>
       </tr>`).join('');
-    status.textContent = `${currencies.length} currencies loaded from the database.`;
-    status.classList.remove('err');
+  }
+  status.textContent = query
+    ? `${currencies.length} of ${allCurrencies.length} currencies shown.`
+    : `${allCurrencies.length} currencies loaded from the database.`;
+  status.classList.remove('err');
+}
+
+async function loadCurrencies() {
+  const rows = document.getElementById('rows');
+  const status = document.getElementById('status');
+  try {
+    const res = await fetch('/api/currencies');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    allCurrencies = await res.json();
+    renderCurrencies(allCurrencies);
   } catch (err) {
     rows.innerHTML = '<tr><td colspan="3" class="status err">Could not load currencies.</td></tr>';
     status.textContent = 'Is the app running and the database seeded? Try /api/health/db. (' + err.message + ')';
@@ -63,3 +71,11 @@ async function addCurrency(event) {
 
 loadCurrencies();
 document.getElementById('add-form').addEventListener('submit', addCurrency);
+document.getElementById('currency-filter').addEventListener('input', event => {
+  const query = event.target.value.trim().toLowerCase();
+  const filtered = allCurrencies.filter(currency =>
+    currency.code.toLowerCase().includes(query)
+    || currency.name.toLowerCase().includes(query)
+    || (currency.symbol ?? '').toLowerCase().includes(query));
+  renderCurrencies(filtered, query);
+});
