@@ -14,8 +14,21 @@ document.getElementById('conversion-form').addEventListener('submit', async even
     const body = await response.json();
     if (!response.ok) throw new Error(body.error || `HTTP ${response.status}`);
 
+    const transferResponse = await fetch('/api/transfers', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fromAccount: Number(form.fromAccount.value),
+        toAccount: Number(form.toAccount.value),
+        amount: Number(amount),
+        currencyCode: base
+      })
+    });
+    const transfer = await transferResponse.json();
+    if (!transferResponse.ok) throw new Error(transfer.error || `HTTP ${transferResponse.status}`);
+
     result.textContent = `${body.amount} ${base} → ${body.converted} ${quote} at ${body.rate}. `
-      + `Fee: ${body.fee} ${base}; total: ${body.total} ${base}.`;
+      + `Fee: ${body.fee} ${base}; total: ${body.total} ${base}. Transfer recorded.`;
   } catch (error) {
     result.textContent = `Could not calculate: ${error.message}`;
     result.classList.add('err');

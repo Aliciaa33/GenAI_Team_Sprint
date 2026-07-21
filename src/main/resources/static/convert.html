@@ -14,7 +14,7 @@
       <a href="/currencies.html">Currencies</a>
       <a href="/rates.html">Rates</a>
       <a href="/convert" class="active">Convert</a>
-      <a href="#" class="todo">History</a>
+      <a href="/history">History</a>
     </nav>
   </header>
 
@@ -38,6 +38,12 @@
         </label>
         <label>Amount
           <input name="amount" type="number" min="0.01" step="0.01" value="100" required>
+        </label>
+        <label>From account
+          <input name="fromAccount" type="number" min="1" step="1" value="1" required>
+        </label>
+        <label>To account
+          <input name="toAccount" type="number" min="1" step="1" value="4" required>
         </label>
         <button type="submit">Calculate</button>
       </form>
