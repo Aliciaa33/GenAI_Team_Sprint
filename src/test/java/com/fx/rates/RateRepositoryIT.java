@@ -57,4 +57,12 @@ class RateRepositoryIT {
         assertThat(eurUsd.rate()).isEqualByComparingTo(new BigDecimal("1.0818"));
         assertThat(eurUsd.rateDate()).isEqualTo(LocalDate.of(2026, 1, 12));
     }
+
+    @Test
+    void findsTheLatestRateForOnePair() {
+        var eurUsd = repo.findLatest("EUR", "USD").orElseThrow();
+
+        assertThat(eurUsd.rate()).isEqualByComparingTo(new BigDecimal("1.0818"));
+        assertThat(eurUsd.rateDate()).isEqualTo(LocalDate.of(2026, 1, 12));
+    }
 }

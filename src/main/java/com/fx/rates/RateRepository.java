@@ -5,6 +5,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Data access for `fx_rate` (history table — many rows per pair, one per rate_date).
@@ -39,5 +40,20 @@ public class RateRepository {
                  AND r.rate_date = latest.max_date
                 ORDER BY r.base_code, r.quote_code
                 """, MAPPER);
+    }
+
+    /** Returns the latest stored rate for one base/quote pair. */
+    public Optional<Rate> findLatest(String base, String quote) {
+        return jdbc.query("""
+                SELECT r.base_code, r.quote_code, r.rate, r.rate_date
+                FROM fx_rate r
+                WHERE r.base_code = ?
+                  AND r.quote_code = ?
+                  AND r.rate_date = (
+                      SELECT MAX(rate_date)
+                      FROM fx_rate
+                      WHERE base_code = ? AND quote_code = ?
+                  )
+                """, MAPPER, base, quote, base, quote).stream().findFirst();
     }
 }

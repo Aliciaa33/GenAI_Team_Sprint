@@ -46,6 +46,29 @@
     </div>
 
     <div class="panel">
+      <h2>Look up a pair</h2>
+      <p class="lede">Choose a base and quote currency to see the latest available rate.</p>
+      <form id="rate-lookup-form">
+        <label>
+          Base
+          <select id="base" name="base">
+            <option>AUD</option><option>CAD</option><option>CHF</option><option selected>EUR</option>
+            <option>GBP</option><option>JPY</option><option>SGD</option><option>USD</option>
+          </select>
+        </label>
+        <label>
+          Quote
+          <select id="quote" name="quote">
+            <option>AUD</option><option>CAD</option><option>CHF</option><option>EUR</option>
+            <option>GBP</option><option>JPY</option><option>SGD</option><option selected>USD</option>
+          </select>
+        </label>
+        <button type="submit">Look up rate</button>
+      </form>
+      <p id="rate-result" class="status" aria-live="polite"></p>
+    </div>
+
+    <div class="panel">
       <h2>Is everything running?</h2>
       <p class="lede" style="margin-bottom:.6rem">Two quick checks (open in a new tab or curl):</p>
       <p>
@@ -63,5 +86,6 @@
       real feature. Full guidance: <span class="mono">README.md</span>.
     </p>
   </main>
+  <script src="/js/rate-lookup.js"></script>
 </body>
 </html>
