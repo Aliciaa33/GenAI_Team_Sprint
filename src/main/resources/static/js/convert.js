@@ -54,6 +54,8 @@ async function convertAmount(event) {
       throw new Error(payload.error || ('HTTP ' + res.status));
     }
 
+    await recordTransfer(payload.base, payload.quote, payload.amount);
+
     result.hidden = false;
     result.innerHTML = `
       <h3>${payload.base}/${payload.quote}</h3>
@@ -67,6 +69,19 @@ async function convertAmount(event) {
     result.hidden = true;
     status.textContent = 'Could not convert: ' + err.message;
     status.classList.add('err');
+  }
+}
+
+async function recordTransfer(base, quote, amount) {
+  const res = await fetch('/api/transfers', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ base, quote, amount })
+  });
+
+  if (!res.ok) {
+    const payload = await res.json().catch(() => ({}));
+    throw new Error(payload.error || ('HTTP ' + res.status));
   }
 }
 
